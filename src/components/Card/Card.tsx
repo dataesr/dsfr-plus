@@ -69,14 +69,14 @@ export const Card = ({
   const isEnlarged = enlarge && !actions;
   const hasStart = Children.toArray(children).length > 0 || detailStart;
 
-  let action: React.ReactNode = title;
+  let titleContent: string | React.ReactNode = title;
   if (onClick) {
-    action = <button disabled={disabled} onClick={onClick} type="button">{title}</button>;
+    titleContent = <button disabled={disabled} onClick={onClick} type="button">{title}</button>;
   } else if (href && disabled) {
     // eslint-disable-next-line jsx-a11y/anchor-is-valid -- DSFR disabled link: an anchor without href, announced as a disabled link
-    action = <a aria-disabled="true" role="link">{title}</a>;
+    titleContent = <a aria-disabled="true" role="link">{title}</a>;
   } else if (href) {
-    action = (
+    titleContent = (
       <Link
         download={download || undefined}
         href={href}
@@ -105,7 +105,7 @@ export const Card = ({
     >
       <div className="fr-card__body">
         <div className="fr-card__content">
-          <TitleAs className="fr-card__title">{action}</TitleAs>
+          <TitleAs className="fr-card__title">{titleContent}</TitleAs>
           {description && <p className="fr-card__desc">{description}</p>}
           {hasStart && (
             <div className="fr-card__start">

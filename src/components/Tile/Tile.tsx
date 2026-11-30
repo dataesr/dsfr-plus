@@ -51,14 +51,14 @@ export const Tile = ({
 }: TileProps) => {
   const isNewWindow = target === '_blank';
 
-  let action: React.ReactNode = title;
+  let titleContent: string | React.ReactNode = title;
   if (onClick) {
-    action = <button disabled={disabled} onClick={onClick} type="button">{title}</button>;
+    titleContent = <button disabled={disabled} onClick={onClick} type="button">{title}</button>;
   } else if (href && disabled) {
     // eslint-disable-next-line jsx-a11y/anchor-is-valid -- DSFR disabled link: an anchor without href, announced as a disabled link
-    action = <a aria-disabled="true" role="link">{title}</a>;
+    titleContent = <a aria-disabled="true" role="link">{title}</a>;
   } else if (href) {
-    action = (
+    titleContent = (
       <Link
         download={download || undefined}
         href={href}
@@ -87,7 +87,7 @@ export const Tile = ({
     >
       <div className="fr-tile__body">
         <div className="fr-tile__content">
-          <TitleAs className="fr-tile__title">{action}</TitleAs>
+          <TitleAs className="fr-tile__title">{titleContent}</TitleAs>
           {description && <p className="fr-tile__desc">{description}</p>}
           {detail && <p className="fr-tile__detail">{detail}</p>}
           {Children.toArray(children).length > 0 && <div className="fr-tile__start">{children}</div>}
