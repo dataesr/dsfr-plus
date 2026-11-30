@@ -30,6 +30,7 @@ import { SkiplinksPage } from './pages/components/Skiplinks';
 import { Summaries } from './pages/components/Summaries';
 import { Tiles } from './pages/components/Tiles';
 import { Steppers } from './pages/components/Stepper';
+import { Tables } from './pages/components/Tables';
 import { TabsAndTab } from './pages/components/TabsAndTab';
 import { TagInputs } from './pages/components/TagInputs';
 import { Tags } from './pages/components/Tags';
@@ -72,6 +73,7 @@ export default function Router() {
           <Route path="radio" element={<Radios />} />
           <Route path="select" element={<Selects />} />
           <Route path="tab" element={<TabsAndTab />} />
+          <Route path="tableau" element={<Tables />} />
           <Route path="tag-input" element={<TagInputs />} />
           <Route path="tag" element={<Tags />} />
           <Route path="tuile" element={<Tiles />} />

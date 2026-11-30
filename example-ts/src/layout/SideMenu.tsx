@@ -105,6 +105,9 @@ export function Side() {
               <Link current={is('/composants/tab')} href="/composants/tab">
                 Tab - Onglet
               </Link>
+              <Link current={is('/composants/tableau')} href="/composants/tableau">
+                Table - Tableau
+              </Link>
               <Link current={is('/composants/tag')} href="/composants/tag">
                 Tag - Tag
               </Link>
