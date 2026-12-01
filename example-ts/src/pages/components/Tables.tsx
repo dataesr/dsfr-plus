@@ -242,7 +242,7 @@ export function Tables() {
             être triée. Un premier clic trie
             la colonne par ordre croissant, un second par ordre décroissant. Le texte est trié par ordre
             alphabétique, les nombres par valeur : passez-les en <code>number</code>, pas en texte déjà formaté.
-            Sur une page dans une autre langue, traduisez le libellé du bouton avec <code>sortLabel</code>.
+            Le libellé du bouton, « Trier » par défaut, se change avec <code>sortLabel</code>, par exemple sur une page dans une autre langue.
           </Text>
           <Playground code={sortable} scope={scope} />
         </Col>
