@@ -32,6 +32,7 @@ const basic = `
 const rowHeader = `
 <Table
   rowHeader
+  bordered
   caption="Effectifs étudiants par académie"
   headers={['Académie', 'Effectif', 'Évolution (%)']}
   rows={[
@@ -144,11 +145,8 @@ const multiline = `
 
 const sortable = `
 <Table
-  rowHeader
   sortable={[0, 1, 2]}
   caption="Effectifs étudiants par académie"
-  caption="Densité SM"
-  size="sm"
   headers={['Académie', 'Effectif', 'Évolution (%)', 'Détail']}
   rows={[
     ['Lyon', 165200, 2.1, <Link href="#">Voir l'académie</Link>],
