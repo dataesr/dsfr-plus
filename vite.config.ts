@@ -1,21 +1,19 @@
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
-import tsConfigPaths from 'vite-tsconfig-paths';
 import libCss from 'vite-plugin-libcss';
 import svgr from 'vite-plugin-svgr';
 
 // https://vitejs.dev/config/
-export default defineConfig((configEnv) => ({
+export default defineConfig({
   plugins: [
     svgr(),
     libCss(),
-    tsConfigPaths(),
     dts({ insertTypesEntry: false }),
   ],
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
+      entry: resolve(import.meta.dirname, 'src/index.ts'),
       formats: ['es'],
       cssFileName: 'style',
     },
@@ -35,4 +33,4 @@ export default defineConfig((configEnv) => ({
       },
     },
   },
-}))
+})
