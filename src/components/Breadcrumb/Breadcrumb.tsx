@@ -27,7 +27,7 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({
 }) => {
   const id = useId();
   return (
-    <nav role="navigation" aria-label={props['aria-label'] || 'vous êtes ici:'} className={cn("fr-breadcrumb", className)} {...props}>
+    <nav aria-label={props['aria-label'] || 'vous êtes ici:'} className={cn("fr-breadcrumb", className)} {...props}>
       <button className={cn("fr-breadcrumb__button", css.button)} aria-expanded="false" aria-controls="breadcrumb-1">{buttonLabel || 'Voir le fil d’Ariane'}</button>
       <div className="fr-collapse" id="breadcrumb-1">
         <ol className={cn("fr-breadcrumb__list", css.list)}>

@@ -53,7 +53,6 @@ export default function AnchorPagination({
     <nav
       className="fr-pagination"
       aria-label={navigationAria}
-      role="navigation"
       {...props}
     >
       <ul className="fr-pagination__list">

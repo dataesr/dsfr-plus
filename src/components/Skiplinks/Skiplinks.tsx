@@ -21,7 +21,7 @@ export const Skiplinks = ({
 }: SkiplinksProps) => {
   return (
     <div className={cn("fr-skiplinks", className)} {...props}>
-      <nav aria-label={ariaLabel} className="fr-container" role="navigation">
+      <nav aria-label={ariaLabel} className="fr-container">
         <ul className="fr-skiplinks__list">
           {links.map(({ href, label }) => (
             <li key={href}>

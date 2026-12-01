@@ -33,7 +33,7 @@ export const Summary = ({ className, links, title = 'Sommaire', titleAs: TitleAs
   const id = useId();
 
   return (
-    <nav aria-labelledby={id} className={cn('fr-summary', className)} role="navigation" {...props}>
+    <nav aria-labelledby={id} className={cn('fr-summary', className)} {...props}>
       <TitleAs className="fr-summary__title" id={id}>{title}</TitleAs>
       <SummaryList links={links} />
     </nav>
