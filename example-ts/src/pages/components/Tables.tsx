@@ -128,6 +128,20 @@ const multiline = `
 </>
 `;
 
+const sortable = `
+<Table
+  sortable
+  caption="Effectifs étudiants par académie"
+  headers={['Académie', 'Effectif', 'Évolution (%)']}
+  rows={[
+    ['Lyon', 165200, 2.1],
+    ['Aix-Marseille', 112450, 1.2],
+    ['Montpellier', 98700, -0.4],
+    ['Bordeaux', 108300, 0.8],
+  ]}
+/>
+`;
+
 const content = `
 <Table
   caption="Avec d'autres composants dans les cellules"
@@ -195,6 +209,16 @@ export function Tables() {
           <Playground code={multiline} scope={scope} />
         </Col>
         <Col xs={12}>
+          <Title as="h2" look="h4">Tri</Title>
+          <Text>
+            Avec <code>sortable</code>, chaque titre de colonne reçoit un bouton de tri. Un premier clic trie
+            la colonne par ordre croissant, un second par ordre décroissant. Le texte est trié par ordre
+            alphabétique, les nombres par valeur : passez-les en <code>number</code>, pas en texte déjà formaté.
+            Sur une page dans une autre langue, traduisez le libellé du bouton avec <code>sortLabel</code>.
+          </Text>
+          <Playground code={sortable} scope={scope} />
+        </Col>
+        <Col xs={12}>
           <Title as="h2" look="h4">Contenu des cellules</Title>
           <Text>
             Une cellule peut contenir du texte, un nombre ou un composant : badge, tag, lien, bouton…
@@ -211,6 +235,7 @@ export function Tables() {
             <li>Écrivez « N/A » dans une cellule vide.</li>
             <li>Avec moins de 4 lignes ou 3 colonnes, envisagez une autre présentation.</li>
             <li>Un tableau sert à présenter des données, jamais à faire de la mise en page.</li>
+            <li>La colonne triée porte <code>aria-sort</code> : les lecteurs d'écran annoncent qu'elle est triée, et dans quel ordre.</li>
           </ul>
           <Text>
             <Link
