@@ -15,9 +15,10 @@ export type TableBaseProps = {
   headers: React.ReactNode[];
   multiline?: boolean;
   noScroll?: boolean;
+  rowHeader?: boolean;
   rows: React.ReactNode[][];
   size?: 'sm' | 'md' | 'lg';
-  sortable?: boolean;
+  sortable?: boolean | number[];
   sortLabel?: string;
 }
 
@@ -36,6 +37,7 @@ export const Table = ({
   headers,
   multiline,
   noScroll,
+  rowHeader,
   rows,
   size,
   sortable,
@@ -78,9 +80,10 @@ export const Table = ({
                 <tr>
                   {headers.map((header, index) => {
                     const direction = sort?.column === index ? sort.direction : undefined;
+                    const isSortable = sortable === true || (Array.isArray(sortable) && sortable.includes(index));
                     return (
                       <th aria-sort={direction} key={index} scope="col">
-                        {sortable ? (
+                        {isSortable ? (
                           <div className="fr-cell--sort">
                             <span className="fr-cell__title">{header}</span>
                             <button
@@ -104,7 +107,10 @@ export const Table = ({
               <tbody>
                 {sortedRows.map(({ index, row }) => (
                   <tr key={index}>
-                    {row.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}
+                    {row.map((cell, cellIndex) => (rowHeader && cellIndex === 0
+                      ? <th key={cellIndex} scope="row">{cell}</th>
+                      : <td key={cellIndex}>{cell}</td>
+                    ))}
                   </tr>
                 ))}
               </tbody>

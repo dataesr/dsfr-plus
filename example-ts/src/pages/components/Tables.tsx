@@ -29,6 +29,20 @@ const basic = `
 />
 `;
 
+const rowHeader = `
+<Table
+  rowHeader
+  caption="Effectifs étudiants par académie"
+  headers={['Académie', 'Effectif', 'Évolution (%)']}
+  rows={[
+    ['Lyon', 165200, 2.1],
+    ['Aix-Marseille', 112450, 1.2],
+    ['Montpellier', 98700, -0.4],
+    ['Bordeaux', 108300, 0.8],
+  ]}
+/>
+`;
+
 const sizes = `
 <>
   <Table
@@ -130,14 +144,17 @@ const multiline = `
 
 const sortable = `
 <Table
-  sortable
+  rowHeader
+  sortable={[0, 1, 2]}
   caption="Effectifs étudiants par académie"
-  headers={['Académie', 'Effectif', 'Évolution (%)']}
+  caption="Densité SM"
+  size="sm"
+  headers={['Académie', 'Effectif', 'Évolution (%)', 'Détail']}
   rows={[
-    ['Lyon', 165200, 2.1],
-    ['Aix-Marseille', 112450, 1.2],
-    ['Montpellier', 98700, -0.4],
-    ['Bordeaux', 108300, 0.8],
+    ['Lyon', 165200, 2.1, <Link href="#">Voir l'académie</Link>],
+    ['Aix-Marseille', 112450, 1.2, <Link href="#">Voir l'académie</Link>],
+    ['Montpellier', 98700, -0.4, <Link href="#">Voir l'académie</Link>],
+    ['Bordeaux', 108300, 0.8, <Link href="#">Voir l'académie</Link>],
   ]}
 />
 `;
@@ -183,6 +200,16 @@ export function Tables() {
           <Playground code={basic} scope={scope} defaultShowCode />
         </Col>
         <Col xs={12}>
+          <Title as="h2" look="h4">Titres de lignes</Title>
+          <Text>
+            Si la première colonne sert de titre à chaque ligne (ici, le nom de l'académie), ajoutez{' '}
+            <code>rowHeader</code> : ses cellules deviennent des en-têtes de ligne (<code>th scope="row"</code>).
+            Les lecteurs d'écran annoncent alors la ligne avec chaque valeur : « Lyon, Effectif, 165 200 ».
+            Ne l'ajoutez pas si la première colonne est une donnée comme les autres, une date par exemple.
+          </Text>
+          <Playground code={rowHeader} scope={scope} />
+        </Col>
+        <Col xs={12}>
           <Title as="h2" look="h4">Densité</Title>
           <Text><code>size="sm"</code> resserre les cellules, <code>size="lg"</code> les espace. Par défaut, la densité est MD.</Text>
           <Playground code={sizes} scope={scope} />
@@ -211,7 +238,10 @@ export function Tables() {
         <Col xs={12}>
           <Title as="h2" look="h4">Tri</Title>
           <Text>
-            Avec <code>sortable</code>, chaque titre de colonne reçoit un bouton de tri. Un premier clic trie
+            <code>sortable</code> ajoute un bouton de tri sur toutes les colonnes, <code>sortable={'{[0, 1]}'}</code>{' '}
+            seulement sur les colonnes indiquées, en comptant à partir de 0 : <code>0</code> est la première colonne.
+            Ne rendez triables que les colonnes de texte ou de nombres : une colonne de liens ou de boutons ne peut pas
+            être triée. Un premier clic trie
             la colonne par ordre croissant, un second par ordre décroissant. Le texte est trié par ordre
             alphabétique, les nombres par valeur : passez-les en <code>number</code>, pas en texte déjà formaté.
             Sur une page dans une autre langue, traduisez le libellé du bouton avec <code>sortLabel</code>.
@@ -230,6 +260,7 @@ export function Tables() {
           <ul>
             <li>Le titre (<code>caption</code>) est obligatoire et doit décrire le contenu du tableau.</li>
             <li>Les titres de colonnes sont des <code>th</code> avec <code>scope="col"</code> : le composant s'en charge.</li>
+            <li>Si la première colonne sert de titre aux lignes, ajoutez <code>rowHeader</code> pour en faire des <code>th scope="row"</code>.</li>
             <li>Des titres de colonnes courts, avec une majuscule au début et sans ponctuation à la fin.</li>
             <li>Indiquez l'unité dans le titre de la colonne plutôt que dans chaque cellule.</li>
             <li>Écrivez « N/A » dans une cellule vide.</li>
