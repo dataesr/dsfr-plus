@@ -19,17 +19,18 @@ export const FastAccess = ({ children, className, css = {}, ...props }: FastAcce
   const _id = useId()
   const id = props.id || _id
   const buttons = getChildrenOfType(children, Button)
-  if (buttons.length === 0) return null
+  const others = filterChildrenOfTypes(children, [Button])
+  if (buttons.length === 0 && others.length === 0) return null
   return (
     <div className={cn("fr-header__tools-links", className)} {...props}>
-      {buttons.length === 1 ? (
+      {buttons.length > 0 && (buttons.length === 1 ? (
         <div className={cn("fr-btns-group", css["fr-btns-group"])}>{buttons}</div>
       ) : (
         <ul className={cn("fr-btns-group", css["fr-btns-group"])}>
           {buttons.map((child: React.ReactNode, i) => (<li key={`${id}-${i}`}>{child}</li>))}
         </ul>
-      )}
-      {filterChildrenOfTypes(children, [Button])}
+      ))}
+      {others}
     </div>
   )
 }
