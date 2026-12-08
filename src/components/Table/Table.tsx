@@ -8,17 +8,17 @@ type Sort = {
 }
 
 export type TableBaseProps = {
-  bordered?: boolean;
+  isBordered?: boolean;
   caption: React.ReactNode;
   captionPosition?: 'top' | 'bottom' | 'hidden';
   className?: Argument;
   headers: React.ReactNode[];
-  multiline?: boolean;
-  noScroll?: boolean;
-  rowHeader?: boolean;
+  isMultiline?: boolean;
+  hasNoScroll?: boolean;
+  hasRowHeader?: boolean;
   rows: React.ReactNode[][];
   size?: 'sm' | 'md' | 'lg';
-  sortable?: boolean | number[];
+  isSortable?: boolean | number[];
   sortLabel?: string;
 }
 
@@ -26,21 +26,21 @@ export type TableProps = Merge<React.HTMLAttributes<HTMLDivElement>, TableBasePr
 
 const compare = (a: React.ReactNode, b: React.ReactNode) => {
   if (typeof a === 'number' && typeof b === 'number') return a - b;
-  return String(a ?? '').localeCompare(String(b ?? ''), 'fr', { numeric: true });
+  return String(a ?? '').localeCompare(String(b ?? ''), document.documentElement.lang, { numeric: true });
 };
 
 export const Table = ({
-  bordered,
+  isBordered,
   caption,
   captionPosition,
   className,
   headers,
-  multiline,
-  noScroll,
-  rowHeader,
+  isMultiline,
+  hasNoScroll,
+  hasRowHeader,
   rows,
   size,
-  sortable,
+  isSortable,
   sortLabel = 'Trier',
   ...props
 }: TableProps) => {
@@ -63,9 +63,9 @@ export const Table = ({
     <div
       className={cn('fr-table', {
         [`fr-table--${size}`]: size && size !== 'md',
-        'fr-table--bordered': bordered,
-        'fr-table--no-scroll': noScroll,
-        'fr-table--multiline': multiline,
+        'fr-table--bordered': isBordered,
+        'fr-table--no-scroll': hasNoScroll,
+        'fr-table--multiline': isMultiline,
         'fr-table--caption-bottom': captionPosition === 'bottom',
         'fr-table--no-caption': captionPosition === 'hidden',
       }, className)}
@@ -80,10 +80,10 @@ export const Table = ({
                 <tr>
                   {headers.map((header, index) => {
                     const direction = sort?.column === index ? sort.direction : undefined;
-                    const isSortable = sortable === true || (Array.isArray(sortable) && sortable.includes(index));
+                    const varIsSortable = Array.isArray(isSortable) ? isSortable.includes(index) : !!isSortable;
                     return (
                       <th aria-sort={direction} key={index} scope="col">
-                        {isSortable ? (
+                        {varIsSortable ? (
                           <div className="fr-cell--sort">
                             <span className="fr-cell__title">{header}</span>
                             <button
@@ -107,7 +107,7 @@ export const Table = ({
               <tbody>
                 {sortedRows.map(({ index, row }) => (
                   <tr key={index}>
-                    {row.map((cell, cellIndex) => (rowHeader && cellIndex === 0
+                    {row.map((cell, cellIndex) => (hasRowHeader && cellIndex === 0
                       ? <th key={cellIndex} scope="row">{cell}</th>
                       : <td key={cellIndex}>{cell}</td>
                     ))}
