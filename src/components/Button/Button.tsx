@@ -10,15 +10,16 @@ export type ButtonProps = React.PropsWithChildren<{
   className?: Argument
   color?: DSFRColors | 'blue-france';
   icon?: string;
+  iconOnly?: boolean;
   iconPosition?: 'left' | 'right';
   size?: 'sm' | 'md' | 'lg';
   variant?: 'primary' | 'secondary' | 'tertiary' | 'text';
 }>;
 
 export const Button = polyRef<"button", ButtonProps, OnlyAs<"button" | "a">>(
-  ({ as, className, color = 'blue-france', icon, iconPosition = 'left', size = 'md', variant = 'primary', children, ...props }, ref) => {
-    const Component = (as === "a") ? Link : as ? as : "button";
-    const _classes = cn(
+  ({ as, className, color = 'blue-france', icon, iconOnly, iconPosition = 'left', size = 'md', variant = 'primary', children, ...props }, ref) => {
+      const Component = as === "a" ? Link : "button";    
+      const _classes = cn(
       'fr-btn',
       {
         [`fr-btn--${size}`]: size !== 'md',
@@ -27,11 +28,20 @@ export const Button = polyRef<"button", ButtonProps, OnlyAs<"button" | "a">>(
         'fr-btn--tertiary': variant === 'tertiary',
         'fr-btn--tertiary-no-outline': variant === 'text',
         [`fr-icon-${icon}`]: !!icon,
-        [`fr-btn--icon-${iconPosition}`]: (icon && children),
-        'fr-btn--icon': (icon && !children),
+        [`fr-btn--icon-${iconPosition}`]: (icon && children && !iconOnly),
       },
       className,
     );
-    return <Component className={_classes} ref={ref} {...props}>{children}</Component>;
+    return (
+      <Component
+        className={_classes}
+        ref={ref}
+        title={iconOnly && typeof children === 'string' ? children : undefined}
+        type={Component === 'button' ? 'button' : undefined}
+        {...props}
+      >
+        {children}
+      </Component>
+    );
   }
 );

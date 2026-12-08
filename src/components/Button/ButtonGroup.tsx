@@ -29,7 +29,7 @@ export const ButtonGroup = ({
   const id = useId();
   const childIconReducer = (acc: boolean, cur: React.ReactNode) => {
     if (acc) return acc;
-    return isValidElement<ButtonProps>(cur) && !!cur.props.icon && !!cur.props.children
+    return isValidElement<ButtonProps>(cur) && !!cur.props.icon && !!cur.props.children && !cur.props.iconOnly
   };
   const hasIcon = getChildrenOfType(children, Button).reduce(childIconReducer, false);
   const iconPosition = getChildrenOfType(children, Button).map((child: React.ReactNode) => isValidElement<ButtonProps>(child) && child.props.iconPosition)?.[0];

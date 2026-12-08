@@ -1,4 +1,4 @@
-import { Alert, Button, ButtonGroup, Container, Row, Col, Title, Text, Link, Breadcrumb } from '@dataesr/dsfr-plus';
+import { Alert, Button, ButtonGroup, Container, Row, Col, Title, Text, TextInput, Link, Breadcrumb } from '@dataesr/dsfr-plus';
 
 import Playground from '../../components/Playground';
 
@@ -72,12 +72,29 @@ const sizes2 = `
 </>
 `
 
+const inForm = `
+<form onSubmit={(event) => { event.preventDefault(); alert('Formulaire envoyé'); }}>
+  <TextInput label="Nom de la campagne" />
+  <ButtonGroup isInlineFrom="xs">
+    <Button variant="secondary" onClick={() => alert('Annulé')}>Annuler</Button>
+    <Button type="submit">Valider</Button>
+  </ButtonGroup>
+</form>
+`
+
+const asLink = `
+<ButtonGroup isInlineFrom="xs">
+  <Button>Enregistrer</Button>
+  <Button as="a" href="/composants" variant="secondary">Voir les composants</Button>
+</ButtonGroup>
+`
+
 const iconsAlone = `
 <ButtonGroup isInlineFrom="xs">
-  <Button icon="user-line" variant="primary" title="Bouton"/>
-  <Button icon="user-line" iconPosition="right" variant="secondary" title="Bouton"/>
-  <Button icon="user-line" iconPosition="right" variant="tertiary" title="Bouton"/>
-  <Button icon="user-line" iconPosition="right" variant="text" title="Bouton"/>
+  <Button icon="user-line" iconOnly variant="primary">Mon compte</Button>
+  <Button icon="user-line" iconOnly variant="secondary">Mon compte</Button>
+  <Button icon="user-line" iconOnly variant="tertiary">Mon compte</Button>
+  <Button icon="user-line" iconOnly variant="text">Mon compte</Button>
 </ButtonGroup>
 `
 
@@ -88,24 +105,28 @@ const colors = `
     <Button color="yellow-tournesol" variant="primary">Bouton</Button>
     <Button color="blue-cumulus" variant="primary">Bouton</Button>
     <Button color="purple-glycine" variant="primary">Bouton</Button>
+    <Button color="error" variant="primary">Bouton</Button>
   </ButtonGroup>
   <ButtonGroup isInlineFrom="xs">
     <Button color="green-emeraude" variant="secondary">Bouton</Button>
     <Button color="yellow-tournesol" variant="secondary">Bouton</Button>
     <Button color="blue-cumulus" variant="secondary">Bouton</Button>
     <Button color="purple-glycine" variant="secondary">Bouton</Button>
+    <Button color="error" variant="secondary">Bouton</Button>
   </ButtonGroup>
   <ButtonGroup isInlineFrom="xs">
     <Button color="green-emeraude" variant="tertiary">Bouton</Button>
     <Button color="yellow-tournesol" variant="tertiary">Bouton</Button>
     <Button color="blue-cumulus" variant="tertiary">Bouton</Button>
     <Button color="purple-glycine" variant="tertiary">Bouton</Button>
+    <Button color="error" variant="tertiary">Bouton</Button>
   </ButtonGroup>
   <ButtonGroup isInlineFrom="xs">
     <Button color="green-emeraude" variant="text">Bouton</Button>
     <Button color="yellow-tournesol" variant="text">Bouton</Button>
     <Button color="blue-cumulus" variant="text">Bouton</Button>
     <Button color="purple-glycine" variant="text">Bouton</Button>
+    <Button color="error" variant="text">Bouton</Button>
   </ButtonGroup>
 </>
 `
@@ -152,6 +173,25 @@ export function Buttons() {
           <Playground code={variants} scope={{ Button, ButtonGroup }} defaultShowCode />
         </Col>
         <Col xs={12}>
+          <Title as="h2" look="h4">Dans un formulaire</Title>
+          <Text>
+            Par défaut, un bouton a <code>type="button"</code> : il fait seulement son <code>onClick</code>,
+            même dans un formulaire. Ajoutez <code>type="submit"</code> sur le bouton qui envoie le formulaire, et sur
+            lui seul. C'est aussi lui que le navigateur déclenche quand on appuie sur Entrée dans un champ.
+          </Text>
+          <Playground code={inForm} scope={{ Button, ButtonGroup, TextInput }} />
+        </Col>
+        <Col xs={12}>
+          <Title as="h2" look="h4">Bouton ou lien</Title>
+          <Text>
+            Un bouton fait une action dans la page : enregistrer, ouvrir une fenêtre, supprimer…
+            Pour aller vers une autre page avec l'apparence d'un bouton, ajoutez <code>as="a"</code> et un <code>href</code>.
+            Le composant affiche alors un lien (<code>&lt;a&gt;</code>), annoncé comme un lien par les lecteurs d'écran,
+            qui passe par le routeur de l'application.
+          </Text>
+          <Playground code={asLink} scope={{ Button, ButtonGroup }} />
+        </Col>
+        <Col xs={12}>
           <Title as="h2" look="h4">Etat désactivé</Title>
           <Playground code={disabled} scope={{ Button, ButtonGroup }} />
         </Col>
@@ -165,7 +205,7 @@ export function Buttons() {
         <Col xs={12}>
           <Title as="h2" look="h4">Avec icônes seules</Title>
           <Text>
-            Vous pouvez utiliser des icônes seules dans un bouton. Il est recommandé d'ajouter une propriété `title` dans ce cas.
+            Avec `iconOnly`, seule l'icône est visible. Le libellé reste obligatoire : il est caché à l'écran mais lu par les lecteurs d'écran, et repris dans l'infobulle (`title`). Réservez-les aux actions courantes et faciles à reconnaître (paramètres, recherche…).
           </Text>
           <Playground code={iconsAlone} scope={{ Button, ButtonGroup }} />
         </Col>
