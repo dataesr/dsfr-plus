@@ -69,6 +69,9 @@ export function Side() {
               <Link current={is('/composants/listbox')} href="/composants/listbox">
                 Listbox - Zone de liste
               </Link>
+              <Link current={is('/composants/loader')} href="/composants/loader">
+                Loader - Chargement
+              </Link>
               <Link current={is('/composants/menu-button')} href="/composants/menu-button">
                 MenuButton - Bouton de menu
               </Link>

@@ -17,6 +17,7 @@ export * from './Header';
 export * from './Input';
 export * from './Link';
 export * from './Listbox';
+export * from './Loader';
 export * from './Logo';
 export * from './Menu';
 export * from './Modal';

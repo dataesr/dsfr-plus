@@ -16,6 +16,7 @@ import { Icons } from './pages/components/Icons';
 import { Inputs } from './pages/components/Inputs';
 import { Layout } from './layout/Layout';
 import { Listboxes } from './pages/components/Listboxes';
+import { Loaders } from './pages/components/Loaders';
 import { Menus } from './pages/components/Menu';
 import { Modals } from './pages/components/Modal';
 import { Navigations } from './pages/components/Navigations';
@@ -64,6 +65,7 @@ export default function Router() {
           <Route path="pied-de-page" element={<Footers />} />
           <Route path="interrupteur" element={<Toggles />} />
           <Route path="listbox" element={<Listboxes />} />
+          <Route path="loader" element={<Loaders />} />
           <Route path="menu-button" element={<Menus />} />
           <Route path="liens-d-evitement" element={<SkiplinksPage />} />
           <Route path="menu-lateral" element={<SideMenus />} />
