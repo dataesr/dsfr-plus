@@ -26,7 +26,7 @@ export type TableProps = Merge<React.HTMLAttributes<HTMLDivElement>, TableBasePr
 
 const compare = (a: React.ReactNode, b: React.ReactNode) => {
   if (typeof a === 'number' && typeof b === 'number') return a - b;
-  return String(a ?? '').localeCompare(String(b ?? ''), document.documentElement.lang, { numeric: true });
+  return String(a ?? '').localeCompare(String(b ?? ''), document.documentElement.lang || undefined, { numeric: true });
 };
 
 export const Table = ({
